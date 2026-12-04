@@ -1,15 +1,17 @@
-name: Sync Fork
+name: Sync Main Branch
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Runs every day at midnight UTC
-  workflow_dispatch: # Allows you to trigger it manually
+    - cron: '0 0 * * *' # Runs daily at midnight UTC
+  workflow_dispatch: # Allows manual runs from the Actions tab
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required to push synced commits to main
     steps:
-      - name: Sync upstream changes
-        run: gh repo sync ${{ github.repository }} --branch ${{ github.event.repository.default_branch }}
+      - name: Sync main branch
+        run: gh repo sync ${{ github.repository }} --branch main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
